@@ -13,7 +13,13 @@ if [ ! -x "$DST/.venv/bin/python" ]; then
 fi
 mkdir -p "$DST/data"
 sed -e "s#__CRUCIBLE_DIR__#$DST#g" -e "s#__CRUCIBLE_BIND__#$BIND#g" "$SRC/deploy/com.freemty.crucible.server.plist" > "$HOME/Library/LaunchAgents/com.freemty.crucible.server.plist"
-# 先卸载再加载，plist 里的路径和监听地址改了也会生效
-launchctl bootout "gui/$(id -u)/com.freemty.crucible.server" 2>/dev/null || true
+# 先卸载再加载，plist 里的路径和监听地址改了也会生效。
+# bootout 是异步的，旧服务没卸载完就 bootstrap 会报 "5: Input/output error"，所以等它真正消失。
+JOB="gui/$(id -u)/com.freemty.crucible.server"
+launchctl bootout "$JOB" 2>/dev/null || true
+for _ in $(seq 1 50); do
+  launchctl print "$JOB" >/dev/null 2>&1 || break
+  sleep 0.2
+done
 launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.freemty.crucible.server.plist"
 echo "已同步到 $DST 并重启 com.freemty.crucible.server"
