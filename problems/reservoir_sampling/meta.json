@@ -1,0 +1,11 @@
+{
+  "title": "Reservoir sampling",
+  "category": "algorithms",
+  "frequency": "偶尔考",
+  "order": 9,
+  "tags": [
+    "随机采样",
+    "流式算法"
+  ],
+  "points": "从流式数据中等概率采样"
+}

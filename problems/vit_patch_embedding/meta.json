@@ -1,0 +1,8 @@
+{
+  "title": "ViT 的 patch embedding",
+  "category": "transformer",
+  "frequency": "偶尔考",
+  "order": 14,
+  "tags": ["ViT", "patch embedding", "Conv2d", "reshape", "nn.Module"],
+  "points": "用 stride 等于 patch 大小的 `nn.Conv2d` 实现，或者用 reshape 加 `nn.Linear` 实现"
+}

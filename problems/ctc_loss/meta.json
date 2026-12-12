@@ -1,0 +1,8 @@
+{
+  "title": "CTC loss",
+  "category": "losses",
+  "frequency": "偶尔考",
+  "order": 7,
+  "tags": ["CTC", "动态规划", "log 空间", "语音识别"],
+  "points": "插入 blank 后在 log 空间逐帧做动态规划；和 `F.ctc_loss` 对照"
+}

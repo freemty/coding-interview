@@ -1,0 +1,9 @@
+{
+  "title": "用 torch.einsum 改写运算",
+  "category": "tensor",
+  "frequency": "常考",
+  "order": 1,
+  "tags": ["einsum", "attention", "批量矩阵乘法", "双线性变换", "不写 Python 循环"],
+  "points": "attention、批量矩阵乘法、双线性变换",
+  "timeout": 90
+}

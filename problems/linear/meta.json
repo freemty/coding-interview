@@ -1,0 +1,8 @@
+{
+  "title": "Linear 层",
+  "category": "basics",
+  "frequency": "必考",
+  "order": 5,
+  "tags": ["全连接层", "矩阵乘法"],
+  "points": "任意前导维的矩阵乘法加偏置；参数初始化；和 `nn.Linear` 对照"
+}

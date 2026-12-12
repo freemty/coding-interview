@@ -1,0 +1,9 @@
+{
+  "title": "转置卷积、depthwise 卷积、1x1 卷积",
+  "category": "basics",
+  "frequency": "偶尔考",
+  "order": 12,
+  "tags": ["卷积", "输出尺寸", "groups", "unfold 和 fold"],
+  "points": "输出尺寸的计算；depthwise 用 `groups` 参数实现",
+  "timeout": 90
+}

@@ -1,0 +1,9 @@
+{
+  "title": "激活函数（ReLU、GELU、SiLU、Softmax）",
+  "category": "basics",
+  "frequency": "常考",
+  "order": 10,
+  "tags": ["激活函数", "数值稳定"],
+  "points": "ReLU、GELU（tanh 近似）、SiLU、Softmax（数值稳定）",
+  "timeout": 90
+}

@@ -1,0 +1,8 @@
+{
+  "title": "GPT decoder block",
+  "category": "transformer",
+  "frequency": "必考",
+  "order": 3,
+  "tags": ["Pre-LN", "残差连接", "前馈网络", "nn.Module"],
+  "points": "Pre-LN；残差连接；前馈网络"
+}

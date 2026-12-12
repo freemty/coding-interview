@@ -1,0 +1,8 @@
+{
+  "title": "Multi-head attention",
+  "category": "transformer",
+  "frequency": "必考",
+  "order": 2,
+  "tags": ["注意力", "nn.Module", "view 和 transpose"],
+  "points": "QKV 投影；拆分和合并 head 时的 view 与 transpose 顺序"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "用堆求 top-k 和合并 k 个有序流",
+  "category": "algorithms",
+  "frequency": "常考",
+  "order": 4,
+  "tags": [
+    "堆",
+    "heapq",
+    "top-k",
+    "多路归并"
+  ],
+  "points": "用 `heapq` 维护堆"
+}

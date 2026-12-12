@@ -1,0 +1,9 @@
+{
+  "title": "PCA 降维",
+  "category": "classic_ml",
+  "frequency": "常考",
+  "order": 2,
+  "tags": ["降维", "SVD", "特征分解", "NumPy"],
+  "points": "中心化；SVD 或协方差特征分解；符号约定；正交性、方差降序、重建误差",
+  "timeout": 90
+}

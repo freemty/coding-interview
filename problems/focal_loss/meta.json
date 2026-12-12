@@ -1,0 +1,8 @@
+{
+  "title": "Focal loss",
+  "category": "losses",
+  "frequency": "偶尔考",
+  "order": 3,
+  "tags": ["focal loss", "类别不均衡", "RetinaNet"],
+  "points": "用调制因子降低易分样本的权重"
+}

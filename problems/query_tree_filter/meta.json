@@ -1,0 +1,9 @@
+{
+  "title": "查询谓词树求值（显式栈后序遍历）",
+  "category": "algorithms",
+  "frequency": "常考",
+  "order": 10,
+  "tags": ["树遍历", "显式栈", "后序遍历", "NumPy"],
+  "points": "AND/OR/NOT 和比较谓词组成的树；用显式栈后序遍历，深树不能递归；叶子结点向量化求值",
+  "timeout": 90
+}

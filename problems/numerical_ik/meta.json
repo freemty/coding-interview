@@ -1,0 +1,9 @@
+{
+  "title": "数值逆运动学（阻尼最小二乘 DLS）",
+  "category": "robotics",
+  "frequency": "必考",
+  "order": 9,
+  "tags": ["NumPy", "逆运动学", "DLS", "雅可比", "SO(3)"],
+  "points": "6D 位姿误差（含 SO(3) log）；阻尼最小二乘线性方程求解；步长截断与关节限位",
+  "timeout": 90
+}

@@ -1,0 +1,12 @@
+{
+  "title": "一致性哈希",
+  "category": "algorithms",
+  "frequency": "偶尔考",
+  "order": 7,
+  "tags": [
+    "一致性哈希",
+    "虚拟节点",
+    "路由"
+  ],
+  "points": "按请求前缀路由到不同的推理实例"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "K-means 聚类",
+  "category": "classic_ml",
+  "frequency": "必考",
+  "order": 1,
+  "tags": ["聚类", "Lloyd 算法", "k-means++", "广播", "NumPy"],
+  "points": "assignment 步用广播算距离；空簇保留原中心；收敛提前停止；k-means++ 初始化",
+  "timeout": 90
+}

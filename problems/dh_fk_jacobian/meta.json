@@ -1,0 +1,9 @@
+{
+  "title": "DH 正运动学和几何雅可比",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 6,
+  "tags": ["NumPy", "DH 参数", "正运动学", "雅可比"],
+  "points": "标准 DH 齐次变换连乘；几何雅可比 J_v = z × (p_e - p)，J_ω = z；用有限差分验证",
+  "timeout": 90
+}

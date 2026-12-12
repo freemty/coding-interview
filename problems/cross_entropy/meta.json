@@ -1,0 +1,8 @@
+{
+  "title": "Cross-entropy",
+  "category": "losses",
+  "frequency": "必考",
+  "order": 1,
+  "tags": ["交叉熵", "logsumexp", "label smoothing", "ignore_index"],
+  "points": "从 logits 出发，用 `logsumexp` 保持数值稳定；支持 label smoothing 和 ignore_index；和 `F.cross_entropy` 对照"
+}

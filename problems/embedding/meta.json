@@ -1,0 +1,9 @@
+{
+  "title": "Embedding",
+  "category": "basics",
+  "frequency": "常考",
+  "order": 9,
+  "tags": ["查表"],
+  "points": "用索引查表；Embedding 模块初始化时 padding_idx 对应行置零",
+  "timeout": 90
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible 面试练习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0a020'/%3E%3Cpath d='M9 10h14l-3 13h-8z' fill='%23181818'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" data-nav="home"><span class="logo"></span>Crucible</a>
+  <nav class="topnav">
+    <button class="navbtn" data-nav="home">题库</button>
+    <span class="sep"></span>
+    <button class="iconbtn" id="prevBtn" title="上一题（按练习顺序）">上一题</button>
+    <button class="iconbtn" id="nextBtn" title="下一题（按练习顺序）">下一题</button>
+    <button class="iconbtn" id="randomBtn" title="在未通过的题里随机挑一道">随机一题</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="hoststat" id="hostStat"></div>
+  <div class="progress-mini" id="progressMini"></div>
+  <button class="iconbtn" id="themeBtn" title="切换明暗主题">浅色</button>
+</header>
+
+<main id="home" class="view">
+  <section class="home-head">
+    <div>
+      <h1>Research 面试 coding 题：LLM、机器人、经典 ML</h1>
+      <p class="sub">PyTorch 题和内置实现对照，NumPy 题和自写参考实现对照。本机版在子进程里执行；网页版在浏览器里用 Pyodide 执行，只能判不依赖 PyTorch 的题。</p>
+    </div>
+    <div class="freq-progress" id="freqProgress"></div>
+  </section>
+  <section class="filters">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="filter-row">
+      <input id="search" type="search" placeholder="搜索题目、标签、实现要点">
+      <select id="freqFilter">
+        <option value="all">全部频率</option>
+        <option value="必考">必考</option>
+        <option value="常考">常考</option>
+        <option value="偶尔考">偶尔考</option>
+      </select>
+      <select id="statusFilter">
+        <option value="all">全部状态</option>
+        <option value="todo">未开始</option>
+        <option value="attempted">尝试过</option>
+        <option value="solved">已通过</option>
+      </select>
+      <select id="sortSel">
+        <option value="practice">按练习顺序</option>
+        <option value="category">按类别</option>
+      </select>
+    </div>
+  </section>
+  <table class="ptable">
+    <thead><tr><th class="c-num">序号</th><th class="c-status">状态</th><th>题目</th><th class="c-cat">类别</th><th class="c-freq">频率</th><th class="c-best">最好成绩</th></tr></thead>
+    <tbody id="ptbody"></tbody>
+  </table>
+  <p class="order-note">练习顺序：先把必考题练到能裸写，再做常考题（每类挑两到三道），偶尔考的题最后做。</p>
+</main>
+
+<main id="workspace" class="view hidden">
+  <section class="pane left" id="leftPane">
+    <div class="tabs" id="leftTabs">
+      <button data-tab="desc" class="active">题目描述</button>
+      <button data-tab="solution">参考答案</button>
+      <button data-tab="tests">单测代码</button>
+      <button data-tab="subs">提交记录</button>
+      <button data-tab="note">笔记</button>
+    </div>
+    <div class="tabbody" id="tab-desc"></div>
+    <div class="tabbody hidden" id="tab-solution"></div>
+    <div class="tabbody hidden" id="tab-tests"></div>
+    <div class="tabbody hidden" id="tab-subs"></div>
+    <div class="tabbody hidden" id="tab-note">
+      <textarea id="noteArea" placeholder="记下易错点、推导、面试时的讲法。自动保存到 data/notes/。"></textarea>
+    </div>
+  </section>
+  <div class="splitter v" id="splitV"></div>
+  <section class="pane right" id="rightPane">
+    <div class="editor-bar">
+      <span class="lang">Python 3</span>
+      <span class="savestate" id="saveState"></span>
+      <div class="spacer"></div>
+      <button class="ghost" id="fontDown" title="缩小字号">A−</button>
+      <button class="ghost" id="fontUp" title="放大字号">A+</button>
+      <button class="ghost" id="resetBtn" title="恢复为初始模板">重置代码</button>
+    </div>
+    <div id="editor"></div>
+    <div class="splitter h" id="splitH"></div>
+    <div class="console" id="console">
+      <div class="console-bar">
+        <div class="tabs small" id="consoleTabs">
+          <button data-ctab="result" class="active">测试结果</button>
+          <button data-ctab="output">执行输出</button>
+        </div>
+        <div class="spacer"></div>
+        <span class="hint">Ctrl/Cmd + ' 执行，Ctrl/Cmd + Enter 提交</span>
+        <button class="btn secondary" id="runBtn">执行代码</button>
+        <button class="btn primary" id="submitBtn">提交</button>
+      </div>
+      <div class="console-body" id="ctab-result"><div class="placeholder">点击“提交”运行全部单测。</div></div>
+      <div class="console-body hidden" id="ctab-output"><div class="placeholder">点击“执行代码”直接运行 solution.py（会进入 <code>if __name__ == "__main__"</code> 分支）。</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

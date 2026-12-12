@@ -1,0 +1,13 @@
+{
+  "title": "RNN、LSTM、GRU 单元",
+  "category": "basics",
+  "frequency": "偶尔考",
+  "order": 11,
+  "tags": [
+    "循环神经网络",
+    "门控",
+    "按时间步展开"
+  ],
+  "points": "门控公式；按时间步展开，和 `nn.LSTMCell` 对照",
+  "timeout": 90
+}

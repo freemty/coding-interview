@@ -1,0 +1,10 @@
+{
+  "title": "LayerNorm",
+  "category": "basics",
+  "frequency": "必考",
+  "order": 2,
+  "tags": [
+    "归一化"
+  ],
+  "points": "nn.Module 持有 weight 和 bias；沿最后一维归一化；和 nn.LayerNorm 对照"
+}

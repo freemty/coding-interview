@@ -1,0 +1,11 @@
+{
+  "title": "BatchNorm",
+  "category": "basics",
+  "frequency": "偶尔考",
+  "order": 1,
+  "tags": [
+    "归一化",
+    "running statistics"
+  ],
+  "points": "训练和推理两种模式；running mean 和 running variance 用 momentum 更新；和 `nn.BatchNorm2d` 对照"
+}

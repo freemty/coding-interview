@@ -1,0 +1,8 @@
+{
+  "title": "Scaled dot-product attention",
+  "category": "transformer",
+  "frequency": "必考",
+  "order": 1,
+  "tags": ["注意力", "mask", "F.scaled_dot_product_attention"],
+  "points": "除以 √d；causal mask 和 padding mask，mask 值用 -inf；和 `F.scaled_dot_product_attention` 对照"
+}

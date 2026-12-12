@@ -1,0 +1,9 @@
+{
+  "title": "四元数球面线性插值 Slerp",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 5,
+  "tags": ["NumPy", "四元数", "插值", "数值稳定", "不写 Python 循环"],
+  "points": "点积为负时翻转走短弧；两个四元数几乎相同时退化为归一化线性插值；广播批量",
+  "timeout": 90
+}

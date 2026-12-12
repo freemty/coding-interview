@@ -1,0 +1,9 @@
+{
+  "title": "k 近邻分类",
+  "category": "classic_ml",
+  "frequency": "偶尔考",
+  "order": 3,
+  "tags": ["KNN", "广播", "argpartition", "不写 Python 循环", "NumPy"],
+  "points": "广播算距离矩阵；np.argpartition 取 top-k；多数投票，平票取最小标签",
+  "timeout": 90
+}

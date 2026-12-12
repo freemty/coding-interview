@@ -1,0 +1,9 @@
+{
+  "title": "条件流匹配动作策略（Flow Matching 训练与 ODE 采样）",
+  "category": "robotics",
+  "frequency": "必考",
+  "order": 12,
+  "tags": ["PyTorch", "Flow Matching", "Diffusion Policy", "Action Chunking", "具身策略"],
+  "points": "线性插值条件流匹配损失；Euler / Heun ODE 积分采样；Classifier-Free Guidance",
+  "timeout": 90
+}

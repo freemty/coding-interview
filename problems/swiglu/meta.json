@@ -1,0 +1,8 @@
+{
+  "title": "SwiGLU 前馈网络",
+  "category": "transformer",
+  "frequency": "常考",
+  "order": 8,
+  "tags": ["前馈网络", "门控", "SiLU", "LLaMA", "nn.Module"],
+  "points": "门控结构；隐藏维度取 8/3 倍模型维度的原因"
+}

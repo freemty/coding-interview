@@ -1,0 +1,8 @@
+{
+  "title": "RMSNorm",
+  "category": "basics",
+  "frequency": "常考",
+  "order": 3,
+  "tags": ["归一化"],
+  "points": "nn.Module 自己持有 weight；只除以均方根；和 `nn.RMSNorm` 对照"
+}

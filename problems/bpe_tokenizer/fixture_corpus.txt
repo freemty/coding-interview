@@ -1,0 +1,13 @@
+A language model reads text as a sequence of tokens. The tokenizer decides how the text is split into tokens, and the model only ever sees the token ids. Byte pair encoding starts from the raw bytes of the text and repeatedly merges the most frequent pair of adjacent symbols into a new symbol. After enough merges, frequent words become single tokens, while rare words are split into several pieces.
+
+The training loop of byte pair encoding is short. Count every pair of adjacent tokens in the training text. Pick the pair with the highest count. Give the pair a new token id, replace every occurrence of the pair with the new id, and record the merge. Repeat until the vocabulary reaches the target size. The list of merges, in the order they were learned, is the whole tokenizer.
+
+Encoding new text applies the learned merges in the same order. The text is first converted to bytes, so every possible string can be encoded, including emoji, accented letters, and characters that never appeared in the training text. A character that the merges do not cover simply stays as its raw bytes. Decoding concatenates the bytes of every token and converts the bytes back to a string.
+
+Serving a language model is a scheduling problem. Requests arrive at different times, with prompts of different lengths, and each request generates a different number of tokens. The server keeps a batch of running requests and adds a new request whenever there is enough memory for its key value cache. When memory runs out, the server preempts a request, frees its cache, and recomputes the cache later.
+
+Many requests share the same prefix, such as a long system prompt or the same few shot examples. A prefix cache stores the key value cache of these prefixes in a radix tree, so a new request only computes the tokens after the longest cached prefix. When the cache is full, the least recently used leaves of the tree are evicted first.
+
+Training a language model on short documents wastes compute on padding. Sequence packing places several short documents into one row of fixed length, resets the position ids at the start of each document, and builds an attention mask that keeps every document from attending to the other documents in the same row.
+
+语言模型把文本看作一串 token。分词器决定文本如何切分，模型只看到 token 的编号。字节级的分词器先把文本转成 UTF-8 字节，所以任何字符串都能编码。

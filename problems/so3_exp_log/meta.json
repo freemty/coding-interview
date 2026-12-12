@@ -1,0 +1,9 @@
+{
+  "title": "SO(3) 指数映射和对数映射",
+  "category": "robotics",
+  "frequency": "必考",
+  "order": 3,
+  "tags": ["NumPy", "SO(3)", "Rodrigues", "数值稳定", "不写 Python 循环"],
+  "points": "转角接近 0 和等于 π 时的数值处理；批量输入；log 的输出转角在 [0, π]",
+  "timeout": 90
+}

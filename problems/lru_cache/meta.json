@@ -1,0 +1,12 @@
+{
+  "title": "Least Recently Used 缓存",
+  "category": "algorithms",
+  "frequency": "常考",
+  "order": 2,
+  "tags": [
+    "哈希表",
+    "双向链表",
+    "缓存淘汰"
+  ],
+  "points": "哈希表加双向链表，所有操作都是 O(1)"
+}

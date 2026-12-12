@@ -1,0 +1,9 @@
+{
+  "title": "Qwen3-MoE decoder block",
+  "category": "transformer",
+  "frequency": "必考",
+  "order": 15,
+  "tags": ["Qwen3-MoE", "RMSNorm", "GQA", "RoPE", "QK-norm", "MoE", "top-k 路由", "SwiGLU", "nn.Module"],
+  "points": "Pre-RMSNorm；GQA 加 RoPE；Q 和 K 按 head 做 RMSNorm；MoE 前馈网络（top-k 路由、SwiGLU 专家）；残差连接",
+  "timeout": 120
+}

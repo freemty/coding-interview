@@ -1,0 +1,8 @@
+{
+  "title": "Linear attention 和状态空间模型的递推扫描",
+  "category": "transformer",
+  "frequency": "偶尔考",
+  "order": 13,
+  "tags": ["linear attention", "状态空间模型", "递推", "并行形式", "扫描"],
+  "points": "写出并行形式和递推形式，验证两者输出一致"
+}

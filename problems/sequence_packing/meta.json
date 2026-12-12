@@ -1,0 +1,12 @@
+{
+  "title": "Sequence packing",
+  "category": "algorithms",
+  "frequency": "偶尔考",
+  "order": 8,
+  "tags": [
+    "装箱",
+    "position id",
+    "attention mask"
+  ],
+  "points": "用装箱算法把不同长度的序列拼进固定长度"
+}

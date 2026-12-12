@@ -1,0 +1,8 @@
+{
+  "title": "GroupNorm 和 InstanceNorm",
+  "category": "basics",
+  "frequency": "偶尔考",
+  "order": 4,
+  "tags": ["归一化"],
+  "points": "nn.Module 自己持有 weight 和 bias；按组或按通道统计均值和方差；和 `nn.GroupNorm`、`nn.InstanceNorm1d/2d/3d` 对照"
+}

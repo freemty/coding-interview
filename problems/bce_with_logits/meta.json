@@ -1,0 +1,8 @@
+{
+  "title": "带 logits 的二分类交叉熵",
+  "category": "losses",
+  "frequency": "常考",
+  "order": 2,
+  "tags": ["二分类交叉熵", "数值稳定"],
+  "points": "数值稳定形式；和 `F.binary_cross_entropy_with_logits` 对照"
+}

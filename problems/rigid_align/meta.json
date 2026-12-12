@@ -1,0 +1,9 @@
+{
+  "title": "刚体变换和点云配准（Kabsch）",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 7,
+  "tags": ["NumPy", "SVD", "Kabsch", "齐次变换", "手眼标定"],
+  "points": "去质心后 SVD 求旋转，修正行列式为 -1 的反射解；加权版本；用 Rᵀ 求逆变换而不是矩阵求逆",
+  "timeout": 90
+}

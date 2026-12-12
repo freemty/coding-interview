@@ -1,0 +1,12 @@
+{
+  "title": "MaxPool 和 AvgPool",
+  "category": "basics",
+  "frequency": "偶尔考",
+  "order": 7,
+  "tags": [
+    "池化",
+    "argmax",
+    "unfold"
+  ],
+  "points": "MaxPool 返回 argmax 下标；和 `F.max_pool2d`、`F.avg_pool2d` 对照"
+}

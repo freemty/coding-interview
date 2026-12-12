@@ -1,0 +1,8 @@
+{
+  "title": "InfoNCE 和 CLIP 对称 loss",
+  "category": "losses",
+  "frequency": "常考",
+  "order": 4,
+  "tags": ["对比学习", "InfoNCE", "CLIP", "温度"],
+  "points": "先做 L2 归一化，再算相似度矩阵；按行和按列各做一次交叉熵后取平均；带温度参数"
+}

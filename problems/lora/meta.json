@@ -1,0 +1,8 @@
+{
+  "title": "LoRA",
+  "category": "transformer",
+  "frequency": "常考",
+  "order": 12,
+  "tags": ["参数高效微调", "低秩分解", "merge", "nn.Module"],
+  "points": "低秩分解；B 矩阵初始化为零；merge 和 unmerge；冻结原权重"
+}

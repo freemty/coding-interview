@@ -1,0 +1,9 @@
+{
+  "title": "广播：距离矩阵和 cosine similarity",
+  "category": "tensor",
+  "frequency": "常考",
+  "order": 3,
+  "tags": ["广播", "距离矩阵", "cosine similarity", "不写 Python 循环"],
+  "points": "两两距离矩阵；cosine similarity 矩阵",
+  "timeout": 90
+}

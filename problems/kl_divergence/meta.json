@@ -1,0 +1,8 @@
+{
+  "title": "KL 散度",
+  "category": "losses",
+  "frequency": "常考",
+  "order": 5,
+  "tags": ["KL 散度", "蒸馏", "RLHF", "蒙特卡洛估计"],
+  "points": "前向 KL（forward KL）和逆向 KL（reverse KL）两个方向；k1、k2、k3 三种蒙特卡洛估计量；和 `F.kl_div` 对照"
+}

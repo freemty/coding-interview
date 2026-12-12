@@ -1,0 +1,9 @@
+{
+  "title": "gather 和 scatter 的应用",
+  "category": "tensor",
+  "frequency": "常考",
+  "order": 2,
+  "tags": ["gather", "scatter", "log-prob", "one-hot", "不写 Python 循环"],
+  "points": "取每个位置目标 token 的 log-prob；one-hot 编码",
+  "timeout": 90
+}
