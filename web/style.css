@@ -221,9 +221,11 @@ code, pre { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace
   body { overflow: auto; }
   .topbar { flex-wrap: wrap; height: auto; padding: 8px 16px; }
   .hoststat, .hint { display: none; }
-  #workspace { flex-direction: column; }
-  .left { width: auto !important; height: 50vh; }
+  /* 窄屏上下堆叠：工作区按内容撑高、整页滚动，题面和编辑器各占固定高度，不再互相挤压 */
+  #workspace { flex-direction: column; flex: none; min-height: auto; }
+  .left { width: auto !important; flex: none; height: 60vh; }
   .splitter.v { display: none; }
-  .right { min-height: 70vh; }
+  .right { flex: none; height: 85vh; }
+  #leftTabs, #consoleTabs { overflow-x: auto; flex-wrap: nowrap; }
   .c-cat, .c-best { display: none; }
 }
