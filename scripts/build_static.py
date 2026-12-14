@@ -68,12 +68,12 @@ def problem_payload(slug: str, conftest: str) -> dict:
     }
 
 
-def build_index_html(base: str, hashes: dict) -> str:
+def build_index_html(base: str, hashes: dict, backend: str = "") -> str:
     html = (WEB / "index.html").read_text()
     for name, h in hashes.items():
         html = html.replace(f"/static/{name}", f"{base}/static/{name}?v={h}")
     html = html.replace('class="brand" href="/"', f'class="brand" href="{base}/"')
-    boot = (f'<script>window.CRUCIBLE_BASE = {json.dumps(base)};</script>\n'
+    boot = (f'<script>window.CRUCIBLE_BASE = {json.dumps(base)}; window.CRUCIBLE_BACKEND = {json.dumps(backend)};</script>\n'
             f'<script src="{base}/static/static-api.js?v={hashes["static-api.js"]}"></script>\n')
     app_tag = f'<script src="{base}/static/app.js'
     if app_tag not in html:
@@ -85,6 +85,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="/coding-interview", help="站点路径前缀，根域名部署时传空字符串")
     ap.add_argument("--out", default="_site")
+    ap.add_argument("--backend", default="", help="判题后端地址，依赖 PyTorch 的题发到这里；为空时这些题只能看题")
     args = ap.parse_args()
     base = args.base.rstrip("/")
     out = Path(args.out).resolve()
@@ -108,7 +109,7 @@ def main():
         data = (WEB / name).read_bytes()
         hashes[name] = hashlib.sha1(data).hexdigest()[:10]
         (out / "static" / name).write_bytes(data)
-    html = build_index_html(base, hashes)
+    html = build_index_html(base, hashes, args.backend.rstrip("/"))
     (out / "index.html").write_text(html)
     (out / "404.html").write_text(html)        # GitHub Pages 没有服务端路由，/p/<slug> 深链接走 404.html
     (out / ".nojekyll").write_text("")

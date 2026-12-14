@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 import psutil
 import shutil
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -42,6 +44,14 @@ FREQ_RANK = {"必考": 0, "常考": 1, "偶尔考": 2}
 
 _lock = threading.Lock()
 app = FastAPI(title="Crucible")
+
+# 网页版（GitHub Pages）把依赖 PyTorch 的题发到这里判题，需要允许它的来源跨域访问。
+# 例如 CRUCIBLE_CORS_ORIGINS=https://freemty.github.io；不设置时不开跨域。
+CORS_ORIGINS = [o.strip() for o in os.environ.get("CRUCIBLE_CORS_ORIGINS", "").split(",") if o.strip()]
+if CORS_ORIGINS:
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "POST"],
+                       allow_headers=["Content-Type"])
+MAX_CODE_BYTES = 200_000
 
 
 def _valid_slug(slug: str) -> Path:
@@ -201,6 +211,22 @@ def submit(slug: str, body: CodeBody):
             p["best"] = [result["passed"], result["total"]]
         _save_progress(prog)
     return result
+
+
+@app.post("/api/judge/{slug}/{mode}")
+def judge(slug: str, mode: str, body: CodeBody):
+    """给网页版用的无状态判题接口：不写草稿、提交记录和进度，只返回执行结果。"""
+    _valid_slug(slug)
+    if mode not in ("run", "submit"):
+        raise HTTPException(404, f"不支持的操作 {mode}")
+    if len(body.code.encode()) > MAX_CODE_BYTES:
+        raise HTTPException(413, "代码太长")
+    return _exec(runner.run_script if mode == "run" else runner.run_tests, slug, body.code)
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True}
 
 
 @app.get("/api/problems/{slug}/submissions")

@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build static site
-        run: python scripts/build_static.py --base "/${{ github.event.repository.name }}" --out _site
+        run: python scripts/build_static.py --base "/${{ github.event.repository.name }}" --out _site --backend "${{ vars.CRUCIBLE_BACKEND }}"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

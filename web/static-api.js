@@ -3,7 +3,11 @@
 (function () {
   const BASE = (window.CRUCIBLE_BASE || "").replace(/\/$/, "");
   const KEY = "crucible.static.";
-  const NO_TORCH_MSG = "这道题需要 PyTorch。网页版在浏览器里用 Pyodide 运行，没有 PyTorch，只能看题、看单测和参考答案；要判题请用本机服务。";
+  const NO_TORCH_MSG = "这道题需要 PyTorch。浏览器里的 Pyodide 没有 PyTorch，而且没有配置判题后端，只能看题、看单测和参考答案。";
+  // 依赖 PyTorch 的题发到判题后端（本仓库的 FastAPI 服务，/api/judge 接口）。
+  // 地址在构建时写进 window.CRUCIBLE_BACKEND；也可以在浏览器控制台用
+  // localStorage.setItem("crucible.static.backend", JSON.stringify("https://...")) 临时改。
+  const backendUrl = () => (load("backend", null) || window.CRUCIBLE_BACKEND || "").replace(/\/$/, "");
   const LOAD_ALLOWANCE_MS = 120000;   // 首次加载 Pyodide、numpy、pytest 的时间不计入超时
 
   const load = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
@@ -91,9 +95,38 @@
     save("progress", { ...prog, [slug]: p });
   }
 
+  async function judgeRemote(slug, mode, code, timeoutSec) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), (timeoutSec + 120) * 1000);   // 后端休眠唤醒和排队留余量
+    const fail = (msg) => mode === "run"
+      ? { mode, verdict: "运行出错", returncode: 1, stdout: "", stderr: msg, killed: "", elapsed: 0, peak_mem_mb: 0 }
+      : { mode, verdict: "编译错误", passed: 0, total: 0, tests: [], collect_errors: [msg], stdout: "", stderr: "", killed: "", elapsed: 0, peak_mem_mb: 0 };
+    try {
+      const res = await fetch(`${backendUrl()}/api/judge/${slug}/${mode}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }), signal: ctrl.signal,
+      });
+      if (!res.ok) {
+        let detail = res.statusText;
+        try { detail = (await res.json()).detail || detail; } catch {}
+        return fail(`判题后端返回错误（${res.status}）：${detail}`);
+      }
+      return await res.json();
+    } catch (e) {
+      return fail(`连不上判题后端 ${backendUrl()}：${e.name === "AbortError" ? "超时" : e.message}。后端所在的电脑可能关机或网络断开。`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function runOrSubmit(slug, mode, code) {
     save("drafts", { ...drafts(), [slug]: code });
     const p = await getProblem(slug);
+    if (p.needs_torch && backendUrl()) {
+      const r = await judgeRemote(slug, mode, code, p.timeout || 90);
+      if (mode === "submit") recordSubmission(slug, code, r);
+      return r;
+    }
     if (p.needs_torch) {
       return mode === "run"
         ? { mode, verdict: "运行出错", returncode: 1, stdout: "", stderr: NO_TORCH_MSG, killed: "", elapsed: 0, peak_mem_mb: 0 }
@@ -114,7 +147,9 @@
   async function handle(path, opts) {
     const method = (opts.method || "GET").toUpperCase();
     const body = opts.body || {};
-    if (path === "/api/host") return { label: "网页版 · 浏览器内运行（Pyodide，无 PyTorch）" };
+    if (path === "/api/host") {
+      return { label: backendUrl() ? "网页版 · NumPy 题在浏览器运行，PyTorch 题由后端运行" : "网页版 · 浏览器内运行（Pyodide，无 PyTorch）" };
+    }
     if (path === "/api/problems") {
       const idx = await getIndex();
       const prog = progress();
