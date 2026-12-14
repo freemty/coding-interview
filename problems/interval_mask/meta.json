@@ -2,8 +2,13 @@
   "title": "时间戳落在区间并集内的 mask",
   "category": "robotics",
   "frequency": "必考",
-  "order": 2,
-  "tags": ["NumPy", "searchsorted", "区间", "不写 Python 循环"],
+  "order": 8,
+  "tags": [
+    "NumPy",
+    "searchsorted",
+    "区间",
+    "不写 Python 循环"
+  ],
   "points": "区间可重叠、无序，端点闭合；N、M 都大时不能构造 N×M 的广播矩阵",
   "timeout": 90
 }

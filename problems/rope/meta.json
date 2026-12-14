@@ -1,8 +1,0 @@
-{
-  "title": "旋转位置编码 RoPE",
-  "category": "transformer",
-  "frequency": "常考",
-  "order": 5,
-  "tags": ["位置编码", "RoPE", "view_as_complex"],
-  "points": "分别用 cos/sin 和 `torch.view_as_complex` 实现；弄清相邻维度配对和前后两半配对两种约定"
-}

@@ -1,9 +1,0 @@
-{
-  "title": "重新实现 repeat_interleave、topk、cumsum",
-  "category": "tensor",
-  "frequency": "偶尔考",
-  "order": 5,
-  "tags": ["repeat_interleave", "topk", "cumsum", "布尔掩码", "不写 Python 循环"],
-  "points": "repeat_interleave、topk、cumsum",
-  "timeout": 90
-}

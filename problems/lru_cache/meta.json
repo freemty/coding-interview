@@ -2,7 +2,7 @@
   "title": "Least Recently Used 缓存",
   "category": "algorithms",
   "frequency": "常考",
-  "order": 2,
+  "order": 1,
   "tags": [
     "哈希表",
     "双向链表",

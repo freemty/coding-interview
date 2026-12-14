@@ -3,7 +3,13 @@
   "category": "robotics",
   "frequency": "偶尔考",
   "order": 18,
-  "tags": ["NumPy", "点云", "体素", "分组求均值", "不写 Python 循环"],
+  "tags": [
+    "NumPy",
+    "点云",
+    "体素",
+    "分组求均值",
+    "不写 Python 循环"
+  ],
   "points": "体素索引用 floor 而不是截断；按体素分组求点和特征的均值；输出按体素索引字典序排列；不写 Python 循环",
   "timeout": 90
 }

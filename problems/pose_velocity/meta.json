@@ -2,8 +2,14 @@
   "title": "位姿轨迹的线速度和角速度",
   "category": "robotics",
   "frequency": "必考",
-  "order": 4,
-  "tags": ["NumPy", "四元数", "角速度", "世界系和本体系", "不写 Python 循环"],
+  "order": 1,
+  "tags": [
+    "NumPy",
+    "四元数",
+    "角速度",
+    "世界系和本体系",
+    "不写 Python 循环"
+  ],
   "points": "错位相减批量算线速度；相邻四元数的相对旋转求角速度；q 与 -q 等价；世界系和本体系的区别",
   "timeout": 90
 }

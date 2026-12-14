@@ -1,9 +1,15 @@
 {
   "title": "位姿轨迹时间重采样（线性 + Slerp）",
   "category": "robotics",
-  "frequency": "常考",
-  "order": 10,
-  "tags": ["NumPy", "重采样", "searchsorted", "四元数", "不写 Python 循环"],
+  "frequency": "必考",
+  "order": 7,
+  "tags": [
+    "NumPy",
+    "重采样",
+    "searchsorted",
+    "四元数",
+    "不写 Python 循环"
+  ],
   "points": "searchsorted 定位区间；位置线性插值与四元数短弧 Slerp；越界截断到首尾帧",
   "timeout": 90
 }

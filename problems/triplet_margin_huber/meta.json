@@ -1,8 +1,0 @@
-{
-  "title": "Triplet loss、margin ranking loss、Huber loss",
-  "category": "losses",
-  "frequency": "偶尔考",
-  "order": 6,
-  "tags": ["度量学习", "hinge", "分段函数"],
-  "points": "margin 的作用；分段函数"
-}

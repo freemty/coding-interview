@@ -2,7 +2,7 @@
   "title": "编辑距离和最长公共子序列",
   "category": "algorithms",
   "frequency": "常考",
-  "order": 5,
+  "order": 3,
   "tags": [
     "动态规划",
     "空间压缩"

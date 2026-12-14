@@ -2,7 +2,7 @@
   "title": "Conv2d（im2col）",
   "category": "basics",
   "frequency": "偶尔考",
-  "order": 6,
+  "order": 4,
   "tags": [
     "卷积",
     "im2col",

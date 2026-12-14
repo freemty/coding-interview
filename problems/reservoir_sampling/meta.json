@@ -2,7 +2,7 @@
   "title": "Reservoir sampling",
   "category": "algorithms",
   "frequency": "偶尔考",
-  "order": 9,
+  "order": 4,
   "tags": [
     "随机采样",
     "流式算法"

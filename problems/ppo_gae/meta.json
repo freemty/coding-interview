@@ -1,9 +1,15 @@
 {
   "title": "GAE 优势估计与 PPO 裁剪目标",
   "category": "robotics",
-  "frequency": "必考",
-  "order": 13,
-  "tags": ["PyTorch", "RL", "PPO", "GAE", "强化学习"],
+  "frequency": "常考",
+  "order": 15,
+  "tags": [
+    "PyTorch",
+    "RL",
+    "PPO",
+    "GAE",
+    "强化学习"
+  ],
   "points": "GAE 反向递推与 done 边界截断；PPO Clipped Surrogate Loss、价值损失、熵正则与近似 KL",
   "timeout": 90
 }

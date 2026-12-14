@@ -1,9 +1,0 @@
-{
-  "title": "Mixture of Experts 层",
-  "category": "transformer",
-  "frequency": "常考",
-  "order": 11,
-  "tags": ["MoE", "top-k 路由", "负载均衡", "capacity", "gather 和 scatter", "nn.Module"],
-  "points": "top-k 路由；负载均衡辅助 loss；capacity 和 token 丢弃；按专家分组的 gather 和 scatter",
-  "timeout": 120
-}

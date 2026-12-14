@@ -46,7 +46,7 @@ def project_points(points_world, K, T_cam_world, image_size) -> tuple[np.ndarray
 
 - 单个像素与小尺寸非方阵（$H \ne W$）深度图的反投影结果精确，不把 $(u, v)$ 与行列写反。
 - 包含 `0`、负数、`NaN`、`inf` 的深度图被正确过滤；全无效深度图返回形状 $(0, 3)$。
-- 给定随机外参 `T_world_cam` 及其逆 `T_cam_world`：`depth_to_pointcloud` 得到的点再经 `project_points` 投影回去，精确还原所有有效像素的 $(u, v)$ 坐标，且 `in_view` 全为 `True`。
+- 给定随机的相机位姿 `T_world_cam`（cam → world）及其逆、即外参 `T_cam_world`（world → cam）：`depth_to_pointcloud` 得到的点再经 `project_points` 投影回去，精确还原所有有效像素的 $(u, v)$ 坐标，且 `in_view` 全为 `True`。
 - `project_points` 对 $Z \le 0$（含 $Z = 0$）的点输出 `NaN` 和 `in_view = False`，在 `np.errstate(divide="raise", invalid="raise")` 下不报错。
 - 投影落在图像边界 $u = 0, v = 0$ 时在视野内，$u = W, v = H$ 或负坐标时不在视野内；$N = 0$ 时返回形状 $(0, 2)$ 和 $(0,)$。
 - 源码检查：不导入 `scipy`、`cv2`；两个函数及其同文件辅助函数中没有 Python 循环或推导式。

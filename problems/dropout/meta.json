@@ -2,8 +2,11 @@
   "title": "Dropout",
   "category": "basics",
   "frequency": "常考",
-  "order": 8,
-  "tags": ["正则化", "随机性"],
+  "order": 5,
+  "tags": [
+    "正则化",
+    "随机性"
+  ],
   "points": "inverted dropout，训练时除以保留概率；推理时直接透传",
   "timeout": 90
 }

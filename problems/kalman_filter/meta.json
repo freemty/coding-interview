@@ -2,8 +2,13 @@
   "title": "线性卡尔曼滤波（Predict / Update 与 Joseph 更新）",
   "category": "robotics",
   "frequency": "常考",
-  "order": 11,
-  "tags": ["NumPy", "状态估计", "卡尔曼滤波", "数值稳定"],
+  "order": 12,
+  "tags": [
+    "NumPy",
+    "状态估计",
+    "卡尔曼滤波",
+    "数值稳定"
+  ],
   "points": "线性预测与量测更新；用线性方程求卡尔曼增益；Joseph 形式保持协方差对称正定；缺失观测跳过更新",
   "timeout": 90
 }

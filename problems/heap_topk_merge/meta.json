@@ -2,7 +2,7 @@
   "title": "用堆求 top-k 和合并 k 个有序流",
   "category": "algorithms",
   "frequency": "常考",
-  "order": 4,
+  "order": 2,
   "tags": [
     "堆",
     "heapq",

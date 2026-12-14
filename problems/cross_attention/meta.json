@@ -2,7 +2,13 @@
   "title": "Cross-attention",
   "category": "transformer",
   "frequency": "偶尔考",
-  "order": 9,
-  "tags": ["注意力", "encoder-decoder", "多头注意力", "padding mask", "nn.Module"],
+  "order": 4,
+  "tags": [
+    "注意力",
+    "encoder-decoder",
+    "多头注意力",
+    "padding mask",
+    "nn.Module"
+  ],
   "points": "Q 来自 decoder，K 和 V 来自 encoder"
 }

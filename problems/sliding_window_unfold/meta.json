@@ -1,9 +1,0 @@
-{
-  "title": "滑动窗口（unfold 和 as_strided）",
-  "category": "tensor",
-  "frequency": "偶尔考",
-  "order": 4,
-  "tags": ["滑动窗口", "unfold", "as_strided", "stride", "conv1d", "不写 Python 循环"],
-  "points": "用 unfold 或 as_strided 实现",
-  "timeout": 90
-}

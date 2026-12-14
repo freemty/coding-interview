@@ -1,8 +1,0 @@
-{
-  "title": "ALiBi 和正弦位置编码",
-  "category": "transformer",
-  "frequency": "偶尔考",
-  "order": 6,
-  "tags": ["位置编码", "ALiBi", "正弦位置编码"],
-  "points": "按距离加线性偏置；正弦和余弦的频率设计"
-}

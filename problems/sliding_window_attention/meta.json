@@ -1,8 +1,0 @@
-{
-  "title": "Sliding window attention",
-  "category": "transformer",
-  "frequency": "偶尔考",
-  "order": 10,
-  "tags": ["注意力", "mask", "Mistral", "torch.triu", "torch.tril"],
-  "points": "用 `torch.triu` 和 `torch.tril` 构造带状 mask"
-}

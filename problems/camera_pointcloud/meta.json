@@ -2,8 +2,14 @@
   "title": "针孔相机投影与深度图点云变换",
   "category": "robotics",
   "frequency": "必考",
-  "order": 8,
-  "tags": ["NumPy", "相机投影", "点云", "SE(3)", "不写 Python 循环"],
+  "order": 3,
+  "tags": [
+    "NumPy",
+    "相机投影",
+    "点云",
+    "SE(3)",
+    "不写 Python 循环"
+  ],
   "points": "深度图向量化反投影为点云；外参刚体变换；3D 点投影回图像平面并生成视野有效 mask",
   "timeout": 90
 }

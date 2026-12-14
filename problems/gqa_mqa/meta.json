@@ -1,8 +1,0 @@
-{
-  "title": "Grouped-query attention 和 Multi-query attention",
-  "category": "transformer",
-  "frequency": "常考",
-  "order": 7,
-  "tags": ["注意力", "GQA", "MQA", "nn.Module"],
-  "points": "KV head 少于 Q head，用 `repeat_interleave` 或 `expand` 对齐"
-}

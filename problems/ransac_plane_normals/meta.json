@@ -1,9 +1,15 @@
 {
   "title": "RANSAC 拟合平面与 PCA 法向估计",
   "category": "robotics",
-  "frequency": "常考",
-  "order": 19,
-  "tags": ["NumPy", "RANSAC", "SVD", "PCA", "点云法向"],
+  "frequency": "偶尔考",
+  "order": 17,
+  "tags": [
+    "NumPy",
+    "RANSAC",
+    "SVD",
+    "PCA",
+    "点云法向"
+  ],
   "points": "最小二乘平面取去质心后最小奇异值方向；RANSAC 三点叉积出假设、跳过退化样本、最后用全部内点精修；k 近邻协方差批量 eigh 取最小特征值方向，按视点统一朝向",
   "timeout": 90
 }

@@ -1,8 +1,0 @@
-{
-  "title": "完整 GPT 模型",
-  "category": "transformer",
-  "frequency": "必考",
-  "order": 4,
-  "tags": ["GPT", "weight tying", "语言模型 loss", "nn.Module"],
-  "points": "embedding、多层 block、输出头、weight tying；label 错位一位后算 loss"
-}

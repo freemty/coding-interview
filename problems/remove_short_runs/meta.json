@@ -1,9 +1,14 @@
 {
   "title": "二值 mask 去掉短游程",
   "category": "robotics",
-  "frequency": "必考",
-  "order": 1,
-  "tags": ["NumPy", "游程", "形态学开运算", "不写 Python 循环"],
+  "frequency": "常考",
+  "order": 16,
+  "tags": [
+    "NumPy",
+    "游程",
+    "形态学开运算",
+    "不写 Python 循环"
+  ],
   "points": "长度小于 min_run_length 的连续 True 段置为 False；沿最后一维批量处理，各行互不影响",
   "timeout": 90
 }
