@@ -5,7 +5,7 @@
   <key>Label</key><string>com.freemty.crucible.server</string>
   <key>ProgramArguments</key><array><string>__CRUCIBLE_DIR__/run.sh</string></array>
   <key>WorkingDirectory</key><string>__CRUCIBLE_DIR__</string>
-  <key>EnvironmentVariables</key><dict><key>HOST</key><string>__CRUCIBLE_BIND__</string></dict>
+  <key>EnvironmentVariables</key><dict><key>HOST</key><string>__CRUCIBLE_BIND__</string><key>CRUCIBLE_CORS_ORIGINS</key><string>__CRUCIBLE_CORS__</string></dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>StandardOutPath</key><string>__CRUCIBLE_DIR__/data/server.log</string>
