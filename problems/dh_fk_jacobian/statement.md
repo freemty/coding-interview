@@ -20,8 +20,13 @@
 参数为 $(\theta, d, a, \alpha)$ 时，从坐标系 $i-1$ 到坐标系 $i$ 的齐次变换为
 
 $$
-A(\theta, d, a, \alpha) = \mathrm{Rot}_z(\theta)\,\mathrm{Trans}_z(d)\,\mathrm{Trans}_x(a)\,\mathrm{Rot}_x(\alpha)
-= \begin{pmatrix}
+A(\theta, d, a, \alpha) = \mathrm{Rot}_z(\theta)\,\mathrm{Trans}_z(d)\,\mathrm{Trans}_x(a)\,\mathrm{Rot}_x(\alpha) ,
+$$
+
+四步乘开后是
+
+$$
+A = \begin{pmatrix}
 \cos\theta & -\sin\theta\cos\alpha & \sin\theta\sin\alpha & a\cos\theta \\
 \sin\theta & \cos\theta\cos\alpha & -\cos\theta\sin\alpha & a\sin\theta \\
 0 & \sin\alpha & \cos\alpha & d \\
