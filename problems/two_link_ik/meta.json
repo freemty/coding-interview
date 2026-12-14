@@ -1,0 +1,9 @@
+{
+  "title": "平面二连杆解析逆运动学",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 14,
+  "tags": ["NumPy", "逆运动学", "解析解", "数值稳定", "不写 Python 循环"],
+  "points": "余弦定理求肘关节角，arctan2 求肩关节角；肘上肘下两组解；可达性判断与边界 clip；按 2π 取模选离当前关节角最近的解",
+  "timeout": 90
+}

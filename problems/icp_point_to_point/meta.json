@@ -1,0 +1,9 @@
+{
+  "title": "ICP 点到点配准（部分重叠）",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 17,
+  "tags": ["NumPy", "ICP", "最近邻", "Kabsch", "点云配准"],
+  "points": "广播求最近邻；Kabsch 求解并修正反射；按距离阈值或保留比例剔除错误对应；返回 src 到 dst 的累积变换；初值决定能否收敛",
+  "timeout": 90
+}

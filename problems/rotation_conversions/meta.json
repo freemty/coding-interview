@@ -1,0 +1,9 @@
+{
+  "title": "旋转表示互转（旋转矩阵、四元数、6D）",
+  "category": "robotics",
+  "frequency": "常考",
+  "order": 16,
+  "tags": ["NumPy", "四元数", "旋转矩阵", "6D 表示", "数值稳定", "不写 Python 循环"],
+  "points": "四元数先归一化再转矩阵；矩阵转四元数按 trace 和最大对角元分情况，转角接近 180° 时仍精确；w ≥ 0 约定；6D 表示 Gram-Schmidt 正交化，第三列用叉积",
+  "timeout": 90
+}
