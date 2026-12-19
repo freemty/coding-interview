@@ -6,14 +6,12 @@ import torch.nn as nn
 
 def split_heads(x, num_heads):
     """x: (B, T, E) -> (B, num_heads, T, E // num_heads)。"""
-    B, T, E = x.shape
-    return x.view(B, T, num_heads, E // num_heads).transpose(1, 2)
+    return x.unflatten(-1, (num_heads, -1)).transpose(1, 2)
 
 
 def merge_heads(x):
     """x: (B, H, T, Dh) -> (B, T, H * Dh)。"""
-    B, H, T, Dh = x.shape
-    return x.transpose(1, 2).contiguous().view(B, T, H * Dh)
+    return x.transpose(1, 2).flatten(-2)
 
 
 class MultiHeadAttention(nn.Module):
@@ -35,15 +33,19 @@ class MultiHeadAttention(nn.Module):
         返回 (B, L, E)。"""
         q = split_heads(self.q_proj(query), self.num_heads)  # (B, H, L, Dh)
         k = split_heads(self.k_proj(key), self.num_heads)  # (B, H, S, Dh)
-        v = split_heads(self.v_proj(value), self.num_heads)
-        scores = q @ k.transpose(-2, -1) / math.sqrt(self.head_dim)  # (B, H, L, S)
+        v = split_heads(self.v_proj(value), self.num_heads)  # (B, H, S, Dh)
+
+        # b=batch，h=头，l=query 长度，s=key 长度，d=每头维度；等价于 q @ k.transpose(-2, -1)
+        scores = torch.einsum("bhld,bhsd->bhls", q, k) / math.sqrt(self.head_dim)
         L, S = scores.shape[-2:]
         if is_causal:
             future = torch.ones(L, S, dtype=torch.bool, device=scores.device).triu(1)
             scores = scores.masked_fill(future, float("-inf"))
         if key_padding_mask is not None:
             scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
-        out = scores.softmax(dim=-1) @ v  # (B, H, L, Dh)
+
+        attn = scores.softmax(dim=-1)  # (B, H, L, S)
+        out = torch.einsum("bhls,bhsd->bhld", attn, v)  # 等价于 attn @ v
         return self.out_proj(merge_heads(out))
 
 
